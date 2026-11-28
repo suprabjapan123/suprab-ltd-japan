@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>株式会社SUPRAB - 中古車買取・販売</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+        }
+        .modal-content {
+            position: relative;
+            margin: auto;
+            padding: 0;
+            width: 90%;
+            max-width: 800px;
+        }
+        .mySlides {
+            display: none;
+            text-align: center;
+        }
+        .mySlides img {
+            max-height: 70vh;
+            object-fit: contain;
+            margin: 0 auto;
+        }
+        .close {
+            color: white;
+            position: absolute;
+            top: 10px;
+            right: 25px;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -50px;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .next { right: 0; border-radius: 3px 0 0 3px; }
+        .prev { left: 0; }
+        .prev:hover, .next:hover { background-color: rgba(0,0,0,0.8); }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased">
+
+    <!-- Top Bar -->
+    <div class="bg-gray-900 text-gray-200 text-sm py-2 px-6 flex justify-between items-center hidden md:flex">
+        <div>
+            <span class="mr-4">📞 080-5064-3816 / 070-9082-4035</span>
+            <span>📍 123-0850 東京都足立区本木１丁目２３番２４号</span>
+        </div>
+        <div>
+            <span>営業時間: 08:00 - 18:00</span>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="bg-[#f9f9f9] shadow-sm sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <a href="#" class="flex-shrink-0 flex items-center">
+                        <img class="h-12 w-auto object-contain" src="images/IMG_7509.JPG" alt="株式会社SUPRAB">
+                    </a>
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-8 items-center">
+                    <a href="#services" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">サービス</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">会社概要</a>
+                    <a href="#stock" class="text-blue-600 border-b-2 border-blue-600 px-3 py-2 text-sm font-medium">当社の在庫</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">お問い合わせ</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative bg-gray-900 h-[60vh] flex items-center justify-center">
+        <div class="absolute inset-0 opacity-40 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 shadow-sm">あなたの車を手間なく売って、最高の取引を！</h1>
+            <p class="text-xl text-gray-200 mb-8">中古車高価買取・販売はお任せください</p>
+            <a href="#stock" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded transition duration-300">在庫を見る</a>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">サービス</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg border border-gray-100 text-center shadow-sm">
+                    <div class="text-4xl mb-4">💰</div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">中古車高価買取</h3>
+                    <p class="text-gray-600 text-sm">お客様の大切なお車を高く買い取ります。面倒な手続きもすべてお任せください。</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg border border-gray-100 text-center shadow-sm">
+                    <div class="text-4xl mb-4">🚗</div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">中古車販売</h3>
+                    <p class="text-gray-600 text-sm">ご希望の条件に合わせて、全国のネットワークからぴったりの中古車をお探しします。</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg border border-gray-100 text-center shadow-sm">
+                    <div class="text-4xl mb-4">🛠️</div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">事故車買取</h3>
+                    <p class="text-gray-600 text-sm">傷のある車や動かない車も買取可能です。まずはお気軽にご相談ください。</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg border border-gray-100 text-center shadow-sm">
+                    <div class="text-4xl mb-4">♻️</div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">廃車買取</h3>
+                    <p class="text-gray-600 text-sm">古くなって乗らなくなった車も適正価格で買い取ります。廃車手続きもサポートいたします。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Company -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">会社概要</h2>
+            </div>
+            <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <th class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 bg-gray-50 text-left w-1/3">会社名</th>
+                            <td class="px-6 py-4 text-sm text-gray-700">株式会社SUPRAB</td>
+                        </tr>
+                        <tr>
+                            <th class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 bg-gray-50 text-left">所在地</th>
+                            <td class="px-6 py-4 text-sm text-gray-700">123-0850<br>東京都足立区本木１丁目２３番２４号</td>
+                        </tr>
+                        <tr>
+                            <th class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 bg-gray-50 text-left">主な事業内容</th>
+                            <td class="px-6 py-4 text-sm text-gray-700">
+                                <ul class="list-disc pl-5">
+                                    <li>中古車高価買取（乗用車、トラック、ダンプ、重機その他）事業</li>
+                                    <li>中古車販売</li>
+                                    <li>事故車買取</li>
+                                    <li>車検通らない車買取</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stock / Gallery Section -->
+    <section id="stock" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">当社の在庫</h2>
+                <p class="mt-2 text-gray-600">最新の入荷状況をご確認ください。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Vehicle 1 (Sold) -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition" onclick="openModal('car1')">
+                    <img src="images/1st Vehicle - Tanto White/1.jpg" onerror="this.src='https://via.placeholder.com/400x300?text=Tanto+White'" alt="Daihatsu Tanto White" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-800 text-center mb-2">ダイハツ タント X</h4>
+                        <div class="text-xs text-gray-600 leading-relaxed text-center">
+                            <p>2015年式</p>
+                            <p>660cc</p>
+                            <p>走行距離 121,000km</p>
+                            <p>ガソリン車</p>
+                            <p class="text-red-600 font-bold mt-2 text-sm">販売済み</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle 2 (Sold - No extra details as requested) -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition" onclick="openModal('car2')">
+                    <img src="images/2nd -Canter Truck/1.jpg" onerror="this.src='https://via.placeholder.com/400x300?text=Canter+Truck'" alt="Mitsubishi Canter Truck" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-800 text-center mb-2">三菱 キャンタートラック</h4>
+                        <div class="text-xs text-gray-600 leading-relaxed text-center">
+                            <p>年式：2006年</p>
+                            <p>排気量：4,890cc</p>
+                            <p>トランスミッション：マニュアルポンプ付き</p>
+                            <p>走行距離：330,000km</p>
+                            <p>肩式: PA-FE83DCY</p>
+                            <p class="text-red-600 font-bold mt-2 text-sm">販売済み</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle 3 (Sold) -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition" onclick="openModal('car3')">
+                    <img src="images/3rd vehicle - Tanto Purple/1.jpg" onerror="this.src='https://via.placeholder.com/400x300?text=Tanto+Purple'" alt="Daihatsu Tanto Purple" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-800 text-center mb-2">ダイハツ タント カスタム</h4>
+                        <div class="text-xs text-gray-600 leading-relaxed text-center">
+                            <p>2009年式</p>
+                            <p>660cc</p>
+                            <p>走行距離 133,000km</p>
+                            <p>ガソリン車</p>
+                            <p class="text-red-600 font-bold mt-2 text-sm">販売済み</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle 5 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer hover:shadow-lg transition" onclick="openModal('car5')">
+                    <img src="images/5th Vehicle - Giga Tractor head/1.jpg" onerror="this.src='https://via.placeholder.com/400x300?text=Giga+Tractor'" alt="Isuzu Giga Tractor Head" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-800 text-center mb-2">いすゞ ギガ トラクターヘッド</h4>
+                        <div class="text-xs text-gray-600 leading-relaxed text-center">
+                            <p>年式：2017年</p>
+                            <p>排気量：15,680cc</p>
+                            <p>トランスミッション：マニュアル</p>
+                            <p>走行距離：718,500km</p>
+                            <p>PTOポンプ付き</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- The Modal/Lightbox Gallery -->
+    <div id="myModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div class="modal-content" id="modalContent">
+            <!-- Images will be injected here -->
+        </div>
+        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1)">&#10095;</a>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">お問い合わせ</h2>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-wrap">
+                <div class="w-full lg:w-1/2 p-8 bg-blue-900 text-white">
+                    <h3 class="text-2xl font-bold mb-6">株式会社SUPRAB</h3>
+                    <div class="mb-4">
+                        <p class="font-bold text-blue-300 text-sm">所在地</p>
+                        <p>123-0850<br>東京都足立区本木１丁目２３番２４号</p>
+                    </div>
+                    <div class="mb-4">
+                        <p class="font-bold text-blue-300 text-sm">電話番号</p>
+                        <p>Tel: 080-5064-3816<br>Tel: 070-9082-4035</p>
+                    </div>
+                    <p class="mt-8 text-sm text-blue-200">業務内容に関するご質問など、お気軽にお問い合わせください。</p>
+                </div>
+                
+                <div class="w-full lg:w-1/2 p-8">
+                    <form>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">お名前</label>
+                            <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" placeholder="お名前">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">メールアドレス</label>
+                            <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500" type="email" placeholder="メールアドレス">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">お問い合わせ内容</label>
+                            <textarea class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500" rows="5" placeholder="お問い合わせ内容をご入力ください"></textarea>
+                        </div>
+                        <div class="flex items-center justify-end">
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded focus:outline-none focus:shadow-outline" type="button">
+                                送信
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 text-center">
+        <p class="text-sm text-gray-400">&copy; 2026 株式会社SUPRAB. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Lightbox (Up to 15 images) -->
+    <script>
+        const MAX_IMAGES = 15;
+        
+        // Define folder paths for each car (car4 removed, car2 added back)
+        const carFolders = {
+            'car1': "images/1st Vehicle - Tanto White/",
+            'car2': "images/2nd -Canter Truck/",
+            'car3': "images/3rd vehicle - Tanto Purple/",
+            'car5': "images/5th Vehicle - Giga Tractor head/"
+        };
+
+        let slideIndex = 1;
+
+        function openModal(carId) {
+            document.getElementById("myModal").style.display = "block";
+            const modalContent = document.getElementById("modalContent");
+            modalContent.innerHTML = ''; 
+            
+            const folderPath = carFolders[carId];
+            
+            // Loop up to MAX_IMAGES
+            for (let i = 1; i <= MAX_IMAGES; i++) {
+                const imgSrc = folderPath + i + ".jpg";
+                
+                const slideDiv = document.createElement("div");
+                slideDiv.className = "mySlides";
+                
+                // If an image doesn't exist, it hides itself via onerror
+                slideDiv.innerHTML = `<img src="${imgSrc}" onerror="this.parentElement.style.display='none'; this.classList.add('error-img');">
+                                      <div class="text-white mt-2">${i} / ${MAX_IMAGES}</div>`;
+                modalContent.appendChild(slideDiv);
+            }
+
+            slideIndex = 1;
+            showSlides(slideIndex);
+        }
+
+        function closeModal() {
+            document.getElementById("myModal").style.display = "none";
+        }
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            
+            if (n > slides.length) {slideIndex = 1}
+            if (n < 1) {slideIndex = slides.length}
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            
+            // Ensure we don't land on a missing image slide if the user clicks 'next'
+            let currentSlide = slides[slideIndex-1];
+            if(currentSlide && currentSlide.querySelector('.error-img')) {
+                 if(n > 0) { plusSlides(1); return; } // skip forward
+                 else { plusSlides(-1); return; } // skip backward
+            }
+            
+            if(currentSlide) {
+                currentSlide.style.display = "block";
+            }
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById("myModal");
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
